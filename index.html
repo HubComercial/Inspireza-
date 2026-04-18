@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>50 Ajustes Para Mente Cansada | Clareza e Foco Real</title>
+<meta name="description" content="E-book com 50 ajustes práticos para acalmar a mente, organizar pensamentos, fortalecer a constância e estabilizar o foco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0b0f17;
+  color: #eef2ff;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  scroll-behavior: smooth;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+h1 {
+  font-size: clamp(36px, 6vw, 56px);
+  line-height: 1.2;
+  background: linear-gradient(135deg, #FFFFFF 0%, #c7d2fe 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 36px);
+  margin-bottom: 24px;
+  position: relative;
+  display: inline-block;
+}
+h2:after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  border-radius: 3px;
+}
+
+.subhead {
+  font-size: 18px;
+  color: #9ca7d4;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(105deg, #4f46e5 0%, #7c3aed 100%);
+  color: white;
+  font-weight: 600;
+  padding: 14px 32px;
+  border-radius: 40px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 16px;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(79, 70, 229, 0.35);
+  background: linear-gradient(105deg, #6366f1 0%, #8b5cf6 100%);
+}
+
+.hero {
+  text-align: center;
+  padding: 80px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg-glow {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(99,102,241,0.2) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(60px);
+  z-index: 0;
+  pointer-events: none;
+}
+.hero .container {
+  position: relative;
+  z-index: 2;
+}
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card-modern {
+  background: rgba(17, 24, 39, 0.75);
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  border-radius: 28px;
+  padding: 28px 24px;
+  transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+.card-modern:hover {
+  border-color: #6366f1;
+  background: rgba(31, 41, 55, 0.85);
+  transform: translateY(-4px);
+}
+
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: rgba(99,102,241,0.15);
+  border-radius: 18px;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.grid-2cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+.grid-3cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.symptom-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 60px;
+  padding: 8px 20px 8px 12px;
+  backdrop-filter: blur(2px);
+  border: 1px solid #1e293b;
+}
+.symptom-icon {
+  background: #2d3a5e;
+  border-radius: 40px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.step-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+.step-number {
+  background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+  width: 48px;
+  height: 48px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 22px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.price-card {
+  text-align: center;
+  background: linear-gradient(145deg, #111827, #0f172a);
+  border-radius: 40px;
+  padding: 44px 32px;
+  border: 1px solid #334155;
+  box-shadow: 0 30px 40px -20px black;
+}
+.old-price {
+  font-size: 24px;
+  color: #9ca3af;
+  text-decoration: line-through;
+  margin-right: 12px;
+}
+.new-price {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #f0f3ff;
+}
+.new-price small {
+  font-size: 20px;
+  font-weight: 500;
+}
+.price-badge {
+  background: #10b981;
+  border-radius: 60px;
+  padding: 6px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+.timer-box {
+  background: #1e293b;
+  border-radius: 60px;
+  padding: 10px 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  font-weight: 500;
+}
+.timer {
+  font-family: monospace;
+  font-size: 22px;
+  letter-spacing: 2px;
+  background: #0f172a;
+  padding: 4px 12px;
+  border-radius: 40px;
+}
+.guarantee {
+  background: rgba(99,102,241,0.12);
+  border-radius: 60px;
+  padding: 12px 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  margin-top: 20px;
+}
+.testimonial {
+  background: rgba(255,255,255,0.03);
+  border-radius: 24px;
+  padding: 20px;
+  border-left: 3px solid #6366f1;
+}
+.testimonial p {
+  font-style: italic;
+  color: #cbd5e6;
+}
+.testimonial span {
+  font-size: 13px;
+  color: #818cf8;
+}
+.footer {
+  border-top: 1px solid #1e293b;
+  margin-top: 100px;
+  padding: 48px 0 32px;
+  text-align: center;
+  color: #6b7a99;
+  font-size: 14px;
+}
+@media (max-width: 768px) {
+  .hero {
+    padding: 60px 0 40px;
+  }
+  .step-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="container">
+    <div class="hero-content">
+      <span style="background: #1e293b; padding: 5px 14px; border-radius: 40px; font-size: 13px; font-weight: 500; display: inline-block; margin-bottom: 20px;">🧠 método neuroestrutural</span>
+      <h1>50 Ajustes Para Mente Cansada</h1>
+      <p class="subhead" style="margin-bottom: 24px;">Práticas simples para foco, calma e energia mental</p>
+      <a href="#buy" class="btn-primary">🎯 Quero clareza agora →</a>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <!-- Problemas reais -->
+  <div style="margin: 20px 0 60px;">
+    <div class="grid-2cols" style="gap: 18px;">
+      <div class="symptom-item"><span class="symptom-icon">🌀</span> Pensa demais, decide de menos</div>
+      <div class="symptom-item"><span class="symptom-icon">⚡</span> Cansaço mental mesmo parado</div>
+      <div class="symptom-item"><span class="symptom-icon">📥</span> Mente sempre cheia, sem foco</div>
+      <div class="symptom-item"><span class="symptom-icon">⏸️</span> Sensação de estar sempre atrasado</div>
+    </div>
+  </div>
+
+  <!-- Introdução real do e-book -->
+  <div style="margin-bottom: 70px;">
+    <div class="card-modern" style="background: rgba(17,24,39,0.9);">
+      <p style="font-size: 18px; font-style: italic; color: #cbd5e6;">“Sua mente carrega mais do que você percebe. Pensamentos que se acumulam, tarefas que não param, preocupações silenciosas… tudo isso cria um ruído constante. Mas não é sobre falha sua. É sobre sobrecarga.”</p>
+      <p style="margin-top: 20px; color: #a5b4fc;">— Trecho da introdução</p>
+    </div>
+  </div>
+
+  <!-- Os 5 pilares do método -->
+  <div style="margin-bottom: 80px;">
+    <h2>O que este sistema corrige</h2>
+    <div class="grid-3cols">
+      <div class="card-modern">
+        <div class="icon-badge">🌊</div>
+        <h3 style="margin-bottom: 12px; font-size: 22px;">Acalmar</h3>
+        <p style="color: #cbd5e6;">Reduzir o alerta constante, respirar como inteligência e entender que silêncio também é produtividade.</p>
+      </div>
+      <div class="card-modern">
+        <div class="icon-badge">🗂️</div>
+        <h3 style="margin-bottom: 12px; font-size: 22px;">Organizar</h3>
+        <p style="color: #cbd5e6;">Prioridades claras, menos decisões desgastantes, ordem externa que acalma a mente.</p>
+      </div>
+      <div class="card-modern">
+        <div class="icon-badge">🔍</div>
+        <h3 style="margin-bottom: 12px; font-size: 22px;">Clarificar</h3>
+        <p style="color: #cbd5e6;">Diferenciar ruído de fato, confiança na própria capacidade, clareza treinável.</p>
+      </div>
+      <div class="card-modern">
+        <div class="icon-badge">💪</div>
+        <h3 style="margin-bottom: 12px; font-size: 22px;">Fortalecer</h3>
+        <p style="color: #cbd5e6;">Disciplina que protege, constância que vence o cansaço, pequenas vitórias que geram energia.</p>
+      </div>
+      <div class="card-modern">
+        <div class="icon-badge">⚖️</div>
+        <h3 style="margin-bottom: 12px; font-size: 22px;">Estabilizar</h3>
+        <p style="color: #cbd5e6;">Proteger a clareza, menos ruído como estilo de vida, consistência diária.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Como funciona -->
+  <div style="margin-bottom: 80px;">
+    <h2>Como funciona na prática</h2>
+    <div class="grid-3cols" style="margin-top: 20px;">
+      <div class="card-modern step-card">
+        <div class="step-number">1</div>
+        <div><strong style="font-size: 20px;">Um ajuste por dia</strong><br><span style="color: #a5b4fc;">Sem pressa. Cada microcorreção reorganiza uma camada do sistema mental.</span></div>
+      </div>
+      <div class="card-modern step-card">
+        <div class="step-number">2</div>
+        <div><strong style="font-size: 20px;">Prática de 5-10 min</strong><br><span style="color: #a5b4fc;">Exercícios simples que reconfiguram padrões de pensamento enraizados.</span></div>
+      </div>
+      <div class="card-modern step-card">
+        <div class="step-number">3</div>
+        <div><strong style="font-size: 20px;">Resultado sustentável</strong><br><span style="color: #a5b4fc;">Em 30 dias, sua mente opera com menos ruído e mais direção.</span></div>
+      </div>
+    </div>
+    <p style="text-align: center; margin-top: 36px; color: #94a3b8; max-width: 700px; margin-left: auto; margin-right: auto;">Não é teoria motivacional. São protocolos cognitivos aplicados — 50 ajustes que funcionam como um "reboot" mental progressivo.</p>
+  </div>
+
+  <!-- Exemplos de ajustes (extraídos do PDF) -->
+  <div style="margin-bottom: 80px;">
+    <h2>Exemplos de ajustes práticos</h2>
+    <div class="grid-2cols" style="gap: 20px;">
+      <div class="card-modern"><span style="font-weight: 700;">🔹 Você não está atrasado — está sobrecarregado</span><p style="margin-top: 12px; color: #cbd5e6;">A mente humana não foi feita para sustentar tantas frentes ao mesmo tempo. Clareza não vem da pressa. Clareza vem do espaço.</p></div>
+      <div class="card-modern"><span style="font-weight: 700;">🔹 Nem todo pensamento merece atenção</span><p style="margin-top: 12px; color: #cbd5e6;">Quando um pensamento gerar tensão, pergunte-se: "Isso exige minha ação agora ou posso deixar passar?"</p></div>
+      <div class="card-modern"><span style="font-weight: 700;">🔹 Pausar não é desistir</span><p style="margin-top: 12px; color: #cbd5e6;">Reserve um tempo breve para se afastar de tarefas. Pausar é estratégico, é inteligente.</p></div>
+      <div class="card-modern"><span style="font-weight: 700;">🔹 Decidir menos cansa menos</span><p style="margin-top: 12px; color: #cbd5e6;">Identifique decisões repetitivas e transforme-as em padrões. Menos decisões pequenas = mais energia para o essencial.</p></div>
+      <div class="card-modern"><span style="font-weight: 700;">🔹 Pensar demais paralisa</span><p style="margin-top: 12px; color: #cbd5e6;">Quando perceber que está "pensando demais", escolha a opção mais simples e reversível. Execute agora.</p></div>
+      <div class="card-modern"><span style="font-weight: 700;">🔹 Você não precisa sentir para agir</span><p style="margin-top: 12px; color: #cbd5e6;">A ação é que gera sentimento, não o contrário. Execute independentemente de como se sente.</p></div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px;">
+      <span style="background: #0f172a; border-radius: 40px; padding: 8px 20px; font-size: 14px; border: 1px solid #2d3a5e;">+ Organizar ambiente</span>
+      <span style="background: #0f172a; border-radius: 40px; padding: 8px 20px; font-size: 14px; border: 1px solid #2d3a5e;">+ Disciplina como proteção</span>
+      <span style="background: #0f172a; border-radius: 40px; padding: 8px 20px; font-size: 14px; border: 1px solid #2d3a5e;">+ Menos opções, mais paz</span>
+      <span style="background: #0f172a; border-radius: 40px; padding: 8px 20px; font-size: 14px; border: 1px solid #2d3a5e;">+ Clareza é treinável</span>
+      <span style="background: #0f172a; border-radius: 40px; padding: 8px 20px; font-size: 14px; border: 1px solid #2d3a5e;">+ Permanecer é coragem</span>
+    </div>
+    <p style="text-align: center; margin-top: 32px; color: #818cf8; font-weight: 500;">📘 E-book completo: 50 ajustes — um por vez, sem pressa.</p>
+  </div>
+
+  <!-- Depoimentos -->
+  <div style="margin-bottom: 80px;">
+    <h2>O que nossos leitores dizem</h2>
+    <div class="grid-2cols">
+      <div class="testimonial"><p>“Apliquei o ajuste 7 e minha ansiedade caiu pela metade. Nunca imaginei que pequenas mudanças fizessem tanta diferença.”</p><span>— Marta S.</span></div>
+      <div class="testimonial"><p>“Finalmente entendi que não preciso resolver tudo hoje. Meu cansaço mental diminuiu drasticamente.”</p><span>— Rafael C.</span></div>
+      <div class="testimonial"><p>“Li em uma semana e já estou aplicando os ajustes. Minha clareza e foco melhoraram muito.”</p><span>— Juliana M.</span></div>
+    </div>
+  </div>
+
+  <!-- Para quem é ideal -->
+  <div style="margin-bottom: 80px;">
+    <h2>Para quem é este e-book</h2>
+    <div class="grid-2cols">
+      <div class="card-modern" style="display: flex; gap: 16px; align-items: center;"><span style="font-size: 38px;">🧑‍💻</span><div><strong>Profissionais e gestores</strong><br>Tomam decisões mais limpas sem exaustão.</div></div>
+      <div class="card-modern" style="display: flex; gap: 16px; align-items: center;"><span style="font-size: 38px;">🎓</span><div><strong>Estudantes e criativos</strong><br>Foco sustentável e menos bloqueio mental.</div></div>
+      <div class="card-modern" style="display: flex; gap: 16px; align-items: center;"><span style="font-size: 38px;">🧘</span><div><strong>Ansiosos funcionais</strong><br>Reduz a sobrecarga de pensamentos paralelos.</div></div>
+      <div class="card-modern" style="display: flex; gap: 16px; align-items: center;"><span style="font-size: 38px;">⚙️</span><div><strong>Qualquer pessoa com "mente cheia"</strong><br>Organização mental para recuperar leveza.</div></div>
+    </div>
+  </div>
+
+  <!-- Garantia e prova social -->
+  <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; margin-bottom: 80px; background: #0a0f1c; border-radius: 40px; padding: 32px 28px; border: 1px solid #1e2a3e;">
+    <div style="text-align: center;"><span style="font-size: 44px;">🔒</span><p style="font-weight: 600; margin-top: 10px;">7 dias de garantia</p><small style="color: #7e8bb6;">Teste os ajustes. Se não sentir diferença, devolvemos 100%.</small></div>
+    <div style="text-align: center;"><span style="font-size: 44px;">⭐ 4.9</span><p style="font-weight: 600; margin-top: 10px;">avaliação média</p><small style="color: #7e8bb6;">+ de 800 leitores reais</small></div>
+    <div style="text-align: center;"><span style="font-size: 44px;">📄</span><p style="font-weight: 600; margin-top: 10px;">PDF + bônus</p><small style="color: #7e8bb6;">Acesso imediato, leitura em qualquer dispositivo</small></div>
+  </div>
+
+  <!-- SEÇÃO DE COMPRA COM PROMOÇÃO, TIMER E LINK STRIPE -->
+  <div id="buy" style="scroll-margin-top: 40px; margin-bottom: 60px;">
+    <div class="price-card">
+      <span class="price-badge">🔥 Oferta especial por tempo limitado</span>
+      <div style="margin: 16px 0 8px;">
+        <span class="old-price">24,90€</span>
+        <span class="new-price">9,90€ <small>EUR</small></span>
+      </div>
+      <!-- Timer regressivo de 3 meses -->
+      <div class="timer-box">
+        <span>⏳ Oferta válida por mais:</span>
+        <span class="timer" id="countdown">--d --h --m --s</span>
+      </div>
+      <p style="margin-bottom: 20px; color: #cbd5e6;">✅ Acesso imediato após o pagamento</p>
+      <a href="https://buy.stripe.com/dRmeVfgEj6JD9Jv5T19k404" target="_self" class="btn-primary" style="padding: 16px 44px; font-size: 18px;">📥 Garantir meu desconto – 9,90€</a>
+      <div class="guarantee">
+        <span>✅</span> Garantia incondicional de 7 dias
+        <span style="margin-left: 12px;">🔒 Pagamento seguro via Stripe</span>
+      </div>
+      <p style="margin-top: 28px; font-size: 13px; color: #5b6b8f;">Após o pagamento você recebe o e-book imediatamente + bônus exclusivo "Mapa de Clareza Diária".</p>
+    </div>
+  </div>
+
+  <!-- Conclusão real do e-book -->
+  <div style="margin-top: 40px; background: rgba(17,24,39,0.7); border-radius: 28px; padding: 32px; border: 1px solid #1e2a3e;">
+    <p style="font-size: 18px; font-weight: 500; color: #e2e8f0;">“Cada tema foi um passo real. Cada ajuste, uma vitória silenciosa. Mesmo pequenas mudanças, aplicadas consistentemente, transformam a mente.”</p>
+    <p style="margin-top: 16px; color: #94a3b8;">— Conclusão do e-book</p>
+    <hr style="margin: 24px 0; border-color: #2d3a5e;">
+    <p style="text-align: center; font-weight: 500;">📘 50 ajustes. Um por vez. Sua mente mais leve, clara e firme.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 · 50 Ajustes Para Mente Cansada · Todos os direitos reservados</p>
+    <p style="margin-top: 12px;">
+      <a href="#" style="color: #6b7a99; text-decoration: none; margin: 0 12px;">Termos</a>
+      <a href="#" style="color: #6b7a99; text-decoration: none; margin: 0 12px;">Privacidade</a>
+      <a href="#" style="color: #6b7a99; text-decoration: none; margin: 0 12px;">Contato</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Timer para 3 meses (90 dias) a partir de hoje
+  function startCountdown() {
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 90);
+    targetDate.setHours(23, 59, 59, 999);
+
+    function update() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = "Oferta encerrada";
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (86400000)) / (3600000));
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+      document.getElementById('countdown').innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+    update();
+    setInterval(update, 1000);
+  }
+  startCountdown();
+</script>
+</body>
+</html>
