@@ -271,15 +271,125 @@ h2:after {
   color: #6b7a99;
   font-size: 14px;
 }
+
+/* NOVOS ESTILOS (ONLINE, NOTIFICAÇÕES, WHATSAPP) */
+.online-counter {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #1e293b;
+  padding: 8px 16px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+  border: 1px solid #334155;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.online-counter span {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.whatsapp-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1001;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+.whatsapp-button:hover {
+  transform: scale(1.05);
+}
+.whatsapp-button svg {
+  width: 32px;
+  height: 32px;
+  fill: white;
+}
+
+.whatsapp-modal {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 300px;
+  background: #0f172a;
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid #334155;
+  z-index: 1002;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+}
+.whatsapp-modal input, .whatsapp-modal textarea {
+  background: #1e293b;
+  border: 1px solid #334155;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.whatsapp-modal textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+.whatsapp-modal button {
+  background: #25D366;
+  border: none;
+  padding: 10px;
+  border-radius: 40px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #0f172a;
+  transition: 0.2s;
+}
+.whatsapp-modal button:hover {
+  background: #128C7E;
+  color: white;
+}
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  cursor: pointer;
+  font-size: 18px;
+  color: #94a3b8;
+}
+
+.notification-toast {
+  position: fixed;
+  bottom: 100px;
+  left: 20px;
+  background: #1e293b;
+  border-left: 4px solid #10b981;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  max-width: 280px;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
 @media (max-width: 768px) {
-  .hero {
-    padding: 60px 0 40px;
-  }
-  .step-card {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
+  .hero { padding: 60px 0 40px; }
+  .step-card { flex-direction: column; align-items: center; text-align: center; }
+  .whatsapp-modal { width: 260px; right: 10px; bottom: 80px; }
 }
 </style>
 </head>
@@ -320,31 +430,11 @@ h2:after {
   <div style="margin-bottom: 80px;">
     <h2>O que este sistema corrige</h2>
     <div class="grid-3cols">
-      <div class="card-modern">
-        <div class="icon-badge">🌊</div>
-        <h3 style="margin-bottom: 12px; font-size: 22px;">Acalmar</h3>
-        <p style="color: #cbd5e6;">Reduzir o alerta constante, respirar como inteligência e entender que silêncio também é produtividade.</p>
-      </div>
-      <div class="card-modern">
-        <div class="icon-badge">🗂️</div>
-        <h3 style="margin-bottom: 12px; font-size: 22px;">Organizar</h3>
-        <p style="color: #cbd5e6;">Prioridades claras, menos decisões desgastantes, ordem externa que acalma a mente.</p>
-      </div>
-      <div class="card-modern">
-        <div class="icon-badge">🔍</div>
-        <h3 style="margin-bottom: 12px; font-size: 22px;">Clarificar</h3>
-        <p style="color: #cbd5e6;">Diferenciar ruído de fato, confiança na própria capacidade, clareza treinável.</p>
-      </div>
-      <div class="card-modern">
-        <div class="icon-badge">💪</div>
-        <h3 style="margin-bottom: 12px; font-size: 22px;">Fortalecer</h3>
-        <p style="color: #cbd5e6;">Disciplina que protege, constância que vence o cansaço, pequenas vitórias que geram energia.</p>
-      </div>
-      <div class="card-modern">
-        <div class="icon-badge">⚖️</div>
-        <h3 style="margin-bottom: 12px; font-size: 22px;">Estabilizar</h3>
-        <p style="color: #cbd5e6;">Proteger a clareza, menos ruído como estilo de vida, consistência diária.</p>
-      </div>
+      <div class="card-modern"><div class="icon-badge">🌊</div><h3>Acalmar</h3><p>Reduzir o alerta constante, respirar como inteligência e entender que silêncio também é produtividade.</p></div>
+      <div class="card-modern"><div class="icon-badge">🗂️</div><h3>Organizar</h3><p>Prioridades claras, menos decisões desgastantes, ordem externa que acalma a mente.</p></div>
+      <div class="card-modern"><div class="icon-badge">🔍</div><h3>Clarificar</h3><p>Diferenciar ruído de fato, confiança na própria capacidade, clareza treinável.</p></div>
+      <div class="card-modern"><div class="icon-badge">💪</div><h3>Fortalecer</h3><p>Disciplina que protege, constância que vence o cansaço, pequenas vitórias que geram energia.</p></div>
+      <div class="card-modern"><div class="icon-badge">⚖️</div><h3>Estabilizar</h3><p>Proteger a clareza, menos ruído como estilo de vida, consistência diária.</p></div>
     </div>
   </div>
 
@@ -352,48 +442,39 @@ h2:after {
   <div style="margin-bottom: 80px;">
     <h2>Como funciona na prática</h2>
     <div class="grid-3cols" style="margin-top: 20px;">
-      <div class="card-modern step-card">
-        <div class="step-number">1</div>
-        <div><strong style="font-size: 20px;">Um ajuste por dia</strong><br><span style="color: #a5b4fc;">Sem pressa. Cada microcorreção reorganiza uma camada do sistema mental.</span></div>
-      </div>
-      <div class="card-modern step-card">
-        <div class="step-number">2</div>
-        <div><strong style="font-size: 20px;">Prática de 5-10 min</strong><br><span style="color: #a5b4fc;">Exercícios simples que reconfiguram padrões de pensamento enraizados.</span></div>
-      </div>
-      <div class="card-modern step-card">
-        <div class="step-number">3</div>
-        <div><strong style="font-size: 20px;">Resultado sustentável</strong><br><span style="color: #a5b4fc;">Em 30 dias, sua mente opera com menos ruído e mais direção.</span></div>
-      </div>
+      <div class="card-modern step-card"><div class="step-number">1</div><div><strong>Um ajuste por dia</strong><br><span style="color: #a5b4fc;">Sem pressa. Cada microcorreção reorganiza uma camada do sistema mental.</span></div></div>
+      <div class="card-modern step-card"><div class="step-number">2</div><div><strong>Prática de 5-10 min</strong><br><span style="color: #a5b4fc;">Exercícios simples que reconfiguram padrões de pensamento enraizados.</span></div></div>
+      <div class="card-modern step-card"><div class="step-number">3</div><div><strong>Resultado sustentável</strong><br><span style="color: #a5b4fc;">Em 30 dias, sua mente opera com menos ruído e mais direção.</span></div></div>
     </div>
-    <p style="text-align: center; margin-top: 36px; color: #94a3b8; max-width: 700px; margin-left: auto; margin-right: auto;">Não é teoria motivacional. São protocolos cognitivos aplicados — 50 ajustes que funcionam como um "reboot" mental progressivo.</p>
+    <p style="text-align: center; margin-top: 36px; color: #94a3b8;">Não é teoria motivacional. São protocolos cognitivos aplicados — 50 ajustes que funcionam como um "reboot" mental progressivo.</p>
   </div>
 
-  <!-- Exemplos de ajustes (extraídos do PDF) -->
+  <!-- Exemplos de ajustes -->
   <div style="margin-bottom: 80px;">
     <h2>Exemplos de ajustes práticos</h2>
     <div class="grid-2cols" style="gap: 20px;">
-      <div class="card-modern"><span style="font-weight: 700;">🔹 Você não está atrasado — está sobrecarregado</span><p style="margin-top: 12px; color: #cbd5e6;">A mente humana não foi feita para sustentar tantas frentes ao mesmo tempo. Clareza não vem da pressa. Clareza vem do espaço.</p></div>
-      <div class="card-modern"><span style="font-weight: 700;">🔹 Nem todo pensamento merece atenção</span><p style="margin-top: 12px; color: #cbd5e6;">Quando um pensamento gerar tensão, pergunte-se: "Isso exige minha ação agora ou posso deixar passar?"</p></div>
-      <div class="card-modern"><span style="font-weight: 700;">🔹 Pausar não é desistir</span><p style="margin-top: 12px; color: #cbd5e6;">Reserve um tempo breve para se afastar de tarefas. Pausar é estratégico, é inteligente.</p></div>
-      <div class="card-modern"><span style="font-weight: 700;">🔹 Decidir menos cansa menos</span><p style="margin-top: 12px; color: #cbd5e6;">Identifique decisões repetitivas e transforme-as em padrões. Menos decisões pequenas = mais energia para o essencial.</p></div>
-      <div class="card-modern"><span style="font-weight: 700;">🔹 Pensar demais paralisa</span><p style="margin-top: 12px; color: #cbd5e6;">Quando perceber que está "pensando demais", escolha a opção mais simples e reversível. Execute agora.</p></div>
-      <div class="card-modern"><span style="font-weight: 700;">🔹 Você não precisa sentir para agir</span><p style="margin-top: 12px; color: #cbd5e6;">A ação é que gera sentimento, não o contrário. Execute independentemente de como se sente.</p></div>
+      <div class="card-modern"><strong>🔹 Você não está atrasado — está sobrecarregado</strong><p style="margin-top: 12px;">Clareza não vem da pressa. Clareza vem do espaço.</p></div>
+      <div class="card-modern"><strong>🔹 Nem todo pensamento merece atenção</strong><p style="margin-top: 12px;">"Isso exige minha ação agora ou posso deixar passar?"</p></div>
+      <div class="card-modern"><strong>🔹 Pausar não é desistir</strong><p style="margin-top: 12px;">Pausar é estratégico, é inteligente.</p></div>
+      <div class="card-modern"><strong>🔹 Decidir menos cansa menos</strong><p style="margin-top: 12px;">Menos decisões pequenas = mais energia para o essencial.</p></div>
+      <div class="card-modern"><strong>🔹 Pensar demais paralisa</strong><p style="margin-top: 12px;">Escolha a opção mais simples e reversível. Execute agora.</p></div>
+      <div class="card-modern"><strong>🔹 Você não precisa sentir para agir</strong><p style="margin-top: 12px;">A ação é que gera sentimento, não o contrário.</p></div>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px;">
-      <span style="background: #0f172a; border-radius: 40px; padding: 8px 20px; font-size: 14px; border: 1px solid #2d3a5e;">+ Organizar ambiente</span>
-      <span style="background: #0f172a; border-radius: 40px; padding: 8px 20px; font-size: 14px; border: 1px solid #2d3a5e;">+ Disciplina como proteção</span>
-      <span style="background: #0f172a; border-radius: 40px; padding: 8px 20px; font-size: 14px; border: 1px solid #2d3a5e;">+ Menos opções, mais paz</span>
-      <span style="background: #0f172a; border-radius: 40px; padding: 8px 20px; font-size: 14px; border: 1px solid #2d3a5e;">+ Clareza é treinável</span>
-      <span style="background: #0f172a; border-radius: 40px; padding: 8px 20px; font-size: 14px; border: 1px solid #2d3a5e;">+ Permanecer é coragem</span>
+      <span style="background:#0f172a; border-radius:40px; padding:8px 20px; border:1px solid #2d3a5e;">+ Organizar ambiente</span>
+      <span style="background:#0f172a; border-radius:40px; padding:8px 20px; border:1px solid #2d3a5e;">+ Disciplina como proteção</span>
+      <span style="background:#0f172a; border-radius:40px; padding:8px 20px; border:1px solid #2d3a5e;">+ Menos opções, mais paz</span>
+      <span style="background:#0f172a; border-radius:40px; padding:8px 20px; border:1px solid #2d3a5e;">+ Clareza é treinável</span>
+      <span style="background:#0f172a; border-radius:40px; padding:8px 20px; border:1px solid #2d3a5e;">+ Permanecer é coragem</span>
     </div>
-    <p style="text-align: center; margin-top: 32px; color: #818cf8; font-weight: 500;">📘 E-book completo: 50 ajustes — um por vez, sem pressa.</p>
+    <p style="text-align: center; margin-top: 32px; color: #818cf8;">📘 E-book completo: 50 ajustes — um por vez, sem pressa.</p>
   </div>
 
   <!-- Depoimentos -->
   <div style="margin-bottom: 80px;">
     <h2>O que nossos leitores dizem</h2>
     <div class="grid-2cols">
-      <div class="testimonial"><p>“Apliquei o ajuste 7 e minha ansiedade caiu pela metade. Nunca imaginei que pequenas mudanças fizessem tanta diferença.”</p><span>— Marta S.</span></div>
+      <div class="testimonial"><p>“Apliquei o ajuste 7 e minha ansiedade caiu pela metade.”</p><span>— Marta S.</span></div>
       <div class="testimonial"><p>“Finalmente entendi que não preciso resolver tudo hoje. Meu cansaço mental diminuiu drasticamente.”</p><span>— Rafael C.</span></div>
       <div class="testimonial"><p>“Li em uma semana e já estou aplicando os ajustes. Minha clareza e foco melhoraram muito.”</p><span>— Juliana M.</span></div>
     </div>
@@ -412,67 +493,71 @@ h2:after {
 
   <!-- Garantia e prova social -->
   <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; margin-bottom: 80px; background: #0a0f1c; border-radius: 40px; padding: 32px 28px; border: 1px solid #1e2a3e;">
-    <div style="text-align: center;"><span style="font-size: 44px;">🔒</span><p style="font-weight: 600; margin-top: 10px;">7 dias de garantia</p><small style="color: #7e8bb6;">Teste os ajustes. Se não sentir diferença, devolvemos 100%.</small></div>
-    <div style="text-align: center;"><span style="font-size: 44px;">⭐ 4.9</span><p style="font-weight: 600; margin-top: 10px;">avaliação média</p><small style="color: #7e8bb6;">+ de 800 leitores reais</small></div>
-    <div style="text-align: center;"><span style="font-size: 44px;">📄</span><p style="font-weight: 600; margin-top: 10px;">PDF + bônus</p><small style="color: #7e8bb6;">Acesso imediato, leitura em qualquer dispositivo</small></div>
+    <div style="text-align: center;"><span style="font-size: 44px;">🔒</span><p style="font-weight: 600;">7 dias de garantia</p><small>Teste os ajustes. Se não sentir diferença, devolvemos 100%.</small></div>
+    <div style="text-align: center;"><span style="font-size: 44px;">⭐ 4.9</span><p style="font-weight: 600;">avaliação média</p><small>+ de 800 leitores reais</small></div>
+    <div style="text-align: center;"><span style="font-size: 44px;">📄</span><p style="font-weight: 600;">PDF + bônus</p><small>Acesso imediato, leitura em qualquer dispositivo</small></div>
   </div>
 
-  <!-- SEÇÃO DE COMPRA COM PROMOÇÃO, TIMER E LINK STRIPE -->
+  <!-- SEÇÃO DE COMPRA COM PROMOÇÃO, TIMER 7 DIAS E LINK STRIPE -->
   <div id="buy" style="scroll-margin-top: 40px; margin-bottom: 60px;">
     <div class="price-card">
       <span class="price-badge">🔥 Oferta especial por tempo limitado</span>
-      <div style="margin: 16px 0 8px;">
-        <span class="old-price">24,90€</span>
-        <span class="new-price">9,90€ <small>EUR</small></span>
-      </div>
-      <!-- Timer regressivo de 3 meses -->
-      <div class="timer-box">
-        <span>⏳ Oferta válida por mais:</span>
-        <span class="timer" id="countdown">--d --h --m --s</span>
-      </div>
-      <p style="margin-bottom: 20px; color: #cbd5e6;">✅ Acesso imediato após o pagamento</p>
+      <div style="margin: 16px 0 8px;"><span class="old-price">24,90€</span><span class="new-price">9,90€ <small>EUR</small></span></div>
+      <div class="timer-box"><span>⏳ Oferta válida por mais:</span><span class="timer" id="countdown">--d --h --m --s</span></div>
+      <p style="margin-bottom: 20px;">✅ Acesso imediato após o pagamento</p>
       <a href="https://buy.stripe.com/dRmeVfgEj6JD9Jv5T19k404" target="_self" class="btn-primary" style="padding: 16px 44px; font-size: 18px;">📥 Garantir meu desconto – 9,90€</a>
-      <div class="guarantee">
-        <span>✅</span> Garantia incondicional de 7 dias
-        <span style="margin-left: 12px;">🔒 Pagamento seguro via Stripe</span>
-      </div>
+      <div class="guarantee"><span>✅</span> Garantia incondicional de 7 dias <span style="margin-left: 12px;">🔒 Pagamento seguro via Stripe</span></div>
       <p style="margin-top: 28px; font-size: 13px; color: #5b6b8f;">Após o pagamento você recebe o e-book imediatamente + bônus exclusivo "Mapa de Clareza Diária".</p>
     </div>
   </div>
 
   <!-- Conclusão real do e-book -->
   <div style="margin-top: 40px; background: rgba(17,24,39,0.7); border-radius: 28px; padding: 32px; border: 1px solid #1e2a3e;">
-    <p style="font-size: 18px; font-weight: 500; color: #e2e8f0;">“Cada tema foi um passo real. Cada ajuste, uma vitória silenciosa. Mesmo pequenas mudanças, aplicadas consistentemente, transformam a mente.”</p>
+    <p style="font-size: 18px; font-weight: 500;">“Cada tema foi um passo real. Cada ajuste, uma vitória silenciosa. Mesmo pequenas mudanças, aplicadas consistentemente, transformam a mente.”</p>
     <p style="margin-top: 16px; color: #94a3b8;">— Conclusão do e-book</p>
     <hr style="margin: 24px 0; border-color: #2d3a5e;">
-    <p style="text-align: center; font-weight: 500;">📘 50 ajustes. Um por vez. Sua mente mais leve, clara e firme.</p>
+    <p style="text-align: center;">📘 50 ajustes. Um por vez. Sua mente mais leve, clara e firme.</p>
   </div>
 </main>
 
 <footer class="footer">
   <div class="container">
     <p>© 2025 · 50 Ajustes Para Mente Cansada · Todos os direitos reservados</p>
-    <p style="margin-top: 12px;">
-      <a href="#" style="color: #6b7a99; text-decoration: none; margin: 0 12px;">Termos</a>
-      <a href="#" style="color: #6b7a99; text-decoration: none; margin: 0 12px;">Privacidade</a>
-      <a href="#" style="color: #6b7a99; text-decoration: none; margin: 0 12px;">Contato</a>
-    </p>
+    <p><a href="#" style="color:#6b7a99; text-decoration:none; margin:0 12px;">Termos</a> <a href="#" style="color:#6b7a99; text-decoration:none; margin:0 12px;">Privacidade</a> <a href="#" style="color:#6b7a99; text-decoration:none; margin:0 12px;">Contato</a></p>
   </div>
 </footer>
 
-<script>
-  // Timer para 3 meses (90 dias) a partir de hoje
-  function startCountdown() {
-    const targetDate = new Date();
-    targetDate.setDate(targetDate.getDate() + 90);
-    targetDate.setHours(23, 59, 59, 999);
+<!-- ELEMENTOS FLUTUANTES -->
+<div class="online-counter" id="onlineCounter">👥 <span id="onlineNumber">42</span> pessoas online agora</div>
+<div class="whatsapp-button" id="whatsappBtn">
+  <svg viewBox="0 0 24 24" width="32" height="32"><path fill="white" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-5.46-4.45-9.91-9.91-9.91zm0 18.18c-1.5 0-2.96-.4-4.24-1.16l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.33-1.25-2.85-1.25-4.41 0-4.61 3.76-8.37 8.37-8.37s8.37 3.76 8.37 8.37-3.76 8.37-8.37 8.37zm4.59-6.26c-.25-.13-1.47-.73-1.7-.81-.23-.09-.4-.13-.57.13-.17.26-.66.81-.81.98-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.01-1.24-.74-.66-1.24-1.48-1.39-1.73-.15-.25-.02-.38.11-.51.12-.12.26-.31.39-.46.13-.15.17-.26.26-.43.09-.17.04-.32-.02-.45-.06-.13-.57-1.37-.78-1.88-.2-.5-.41-.42-.57-.43h-.49c-.17 0-.45.06-.69.31-.24.25-.91.89-.91 2.17 0 1.28.93 2.52 1.06 2.69.13.17 1.83 2.8 4.44 3.92.62.27 1.1.43 1.48.55.62.2 1.19.17 1.64.1.5-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.22-.17-.47-.3z"/></svg>
+</div>
+<div class="whatsapp-modal" id="whatsappModal">
+  <span class="close-modal" id="closeModal">&times;</span>
+  <h4 style="margin:0 0 8px">Fale conosco</h4>
+  <input type="text" id="nomeContato" placeholder="Seu nome" required>
+  <input type="email" id="emailContato" placeholder="Seu e-mail" required>
+  <input type="tel" id="telefoneContato" placeholder="Seu telefone" required>
+  <textarea id="mensagemContato" placeholder="O que precisa saber?"></textarea>
+  <button id="enviarWhatsApp">Enviar via WhatsApp</button>
+</div>
 
-    function update() {
+<script>
+  // 1. TIMER DE 7 DIAS COM REINÍCIO AUTOMÁTICO
+  function start7DayTimer() {
+    let targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 7);
+    targetDate.setHours(23, 59, 59, 999);
+    
+    function updateTimer() {
       const now = new Date().getTime();
-      const diff = targetDate - now;
+      let diff = targetDate - now;
       if (diff <= 0) {
-        document.getElementById('countdown').innerHTML = "Oferta encerrada";
-        return;
+        // Reinicia o timer para 7 dias
+        targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 7);
+        targetDate.setHours(23, 59, 59, 999);
+        diff = targetDate - now;
       }
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff % (86400000)) / (3600000));
@@ -480,10 +565,89 @@ h2:after {
       const seconds = Math.floor((diff % 60000) / 1000);
       document.getElementById('countdown').innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
     }
-    update();
-    setInterval(update, 1000);
+    updateTimer();
+    setInterval(updateTimer, 1000);
   }
-  startCountdown();
+  start7DayTimer();
+
+  // 2. CONTADOR DE PESSOAS ONLINE (ALEATÓRIO ENTRE 30 E 60)
+  function updateOnlineCount() {
+    const min = 30, max = 60;
+    const randomCount = Math.floor(Math.random() * (max - min + 1)) + min;
+    document.getElementById('onlineNumber').innerText = randomCount;
+  }
+  updateOnlineCount();
+  setInterval(updateOnlineCount, 10000); // a cada 10 segundos
+
+  // 3. NOTIFICAÇÕES DE COMPRA (50 NOMES DIFERENTES)
+  const compradores = [
+    "João S.", "Maria F.", "Carlos M.", "Ana P.", "Pedro L.", "Sofia R.", "Lucas A.", "Beatriz C.",
+    "Rafael O.", "Juliana N.", "Fernando T.", "Camila D.", "Gustavo V.", "Patrícia E.", "Thiago B.",
+    "Larissa G.", "Rodrigo K.", "Tatiana W.", "Fábio J.", "Letícia X.", "André M.", "Vanessa H.",
+    "Bruno S.", "Cristina L.", "Eduardo P.", "Renata Q.", "Igor F.", "Mariana Z.", "Diego R.",
+    "Aline Y.", "Marcelo A.", "Carla B.", "Leandro D.", "Viviane E.", "Renato F.", "Michele G.",
+    "Alexandre H.", "Daniela I.", "Ricardo J.", "Simone K.", "José L.", "Márcia M.", "Paulo N.",
+    "Luciana O.", "Felipe Q.", "Elaine R.", "Guilherme S.", "Cláudia T.", "Hugo U.", "Tânia V."
+  ];
+  let lastIndex = -1;
+  function showPurchaseNotification() {
+    let index = Math.floor(Math.random() * compradores.length);
+    while (index === lastIndex && compradores.length > 1) {
+      index = Math.floor(Math.random() * compradores.length);
+    }
+    lastIndex = index;
+    const nome = compradores[index];
+    const notif = document.createElement('div');
+    notif.className = 'notification-toast';
+    notif.innerHTML = `🎉 ${nome} acabou de comprar o e-book!`;
+    document.body.appendChild(notif);
+    setTimeout(() => {
+      notif.style.opacity = '0';
+      setTimeout(() => notif.remove(), 500);
+    }, 5000);
+  }
+  // Mostra uma notificação a cada 20-35 segundos
+  setInterval(showPurchaseNotification, Math.random() * 15000 + 20000);
+  // Mostra uma notificação inicial após 5 segundos
+  setTimeout(showPurchaseNotification, 5000);
+
+  // 4. BOTÃO WHATSAPP FLUTUANTE COM FORMULÁRIO
+  const whatsappBtn = document.getElementById('whatsappBtn');
+  const modal = document.getElementById('whatsappModal');
+  const closeModal = document.getElementById('closeModal');
+  const enviarBtn = document.getElementById('enviarWhatsApp');
+
+  whatsappBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    modal.style.display = 'flex';
+  });
+  closeModal.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) modal.style.display = 'none';
+  });
+
+  enviarBtn.addEventListener('click', () => {
+    const nome = document.getElementById('nomeContato').value.trim();
+    const email = document.getElementById('emailContato').value.trim();
+    const telefone = document.getElementById('telefoneContato').value.trim();
+    const mensagem = document.getElementById('mensagemContato').value.trim();
+    if (!nome || !email || !telefone) {
+      alert('Por favor, preencha nome, e-mail e telefone.');
+      return;
+    }
+    const pagina = "50 Ajustes Para Mente Cansada";
+    const texto = `*NOVO CONTATO - ${pagina}*%0A%0A*Nome:* ${nome}%0A*E-mail:* ${email}%0A*Telefone:* ${telefone}%0A*Mensagem:* ${mensagem || "Não informada"}%0A%0AEnviado via formulário flutuante.`;
+    const url = `https://wa.me/351962146991?text=${texto}`;
+    window.open(url, '_blank');
+    modal.style.display = 'none';
+    // Limpa campos opcionalmente
+    document.getElementById('nomeContato').value = '';
+    document.getElementById('emailContato').value = '';
+    document.getElementById('telefoneContato').value = '';
+    document.getElementById('mensagemContato').value = '';
+  });
 </script>
 </body>
 </html>
